@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>把"做中学"带回我们家 · Snow 三年级科学教育家庭计划</title>
+<style>
+  :root{
+    --paper:#FBF7F0;
+    --paper-2:#F5EDE1;
+    --card:#FFFFFF;
+    --ink:#2E2A24;
+    --ink-soft:#6B6155;
+    --orange:#E8622C;
+    --orange-deep:#B8431C;
+    --amber:#D98E2B;
+    --teal:#0F6E56;
+    --line:#E9DECD;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.75;
+    font-size:16px;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 60px;}
+
+  /* ===== Hero ===== */
+  .hero{
+    padding:64px 20px 48px;
+    background:linear-gradient(180deg,#FBF3E8 0%,var(--paper) 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{max-width:880px;margin:0 auto;}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:14px;letter-spacing:.12em;color:var(--orange-deep);
+    background:rgba(232,98,44,.08);
+    border:1px solid rgba(232,98,44,.25);
+    padding:6px 14px;border-radius:999px;font-weight:500;
+  }
+  .hero h1{
+    font-size:clamp(30px,5.4vw,46px);
+    line-height:1.25;font-weight:700;margin:22px 0 14px;letter-spacing:.01em;
+  }
+  .hero h1 .hl{color:var(--orange);}
+  .hero .sub{font-size:clamp(16px,2.4vw,19px);color:var(--ink-soft);max-width:640px;}
+  .hero .lead{
+    margin-top:22px;padding:18px 22px;background:var(--card);
+    border:1px solid var(--line);border-left:4px solid var(--orange);
+    border-radius:12px;font-size:15.5px;color:var(--ink);
+  }
+  .hero .meta{margin-top:20px;font-size:14px;color:var(--ink-soft);}
+
+  /* ===== Sections ===== */
+  section{margin-top:56px;}
+  .sec-label{
+    display:inline-block;font-size:13.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--orange-deep);margin-bottom:8px;
+  }
+  h2{
+    font-size:clamp(22px,3.6vw,29px);font-weight:700;line-height:1.3;margin-bottom:10px;
+  }
+  h2 .n{
+    display:inline-block;margin-right:10px;color:var(--orange);
+    font-size:.85em;
+  }
+  .sec-desc{color:var(--ink-soft);font-size:15.5px;max-width:680px;margin-bottom:26px;}
+
+  /* ===== Cards ===== */
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px 26px;
+  }
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+  .point{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+  }
+  .point .tag{
+    display:inline-block;font-size:13px;font-weight:600;color:#fff;
+    background:var(--orange);border-radius:999px;padding:3px 12px;margin-bottom:12px;
+  }
+  .point .tag.green{background:var(--teal);}
+  .point .tag.amber{background:var(--amber);}
+  .point h3{font-size:17px;font-weight:600;margin-bottom:8px;}
+  .point p{font-size:15px;color:var(--ink-soft);}
+  .num{
+    font-size:clamp(24px,4vw,32px);font-weight:700;color:var(--orange);line-height:1.2;
+  }
+  .num small{font-size:14px;font-weight:500;color:var(--ink-soft);}
+
+  /* ===== Timeline ===== */
+  .tl{display:flex;flex-direction:column;gap:0;margin-top:8px;}
+  .tl-item{display:flex;gap:18px;padding:0 0 28px;position:relative;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";position:absolute;left:11px;top:26px;bottom:0;width:2px;
+    background:var(--line);
+  }
+  .tl-item:last-child::before{display:none;}
+  .tl-dot{
+    flex:0 0 24px;height:24px;border-radius:50%;background:var(--orange);
+    border:3px solid var(--paper);position:relative;z-index:1;margin-top:4px;
+  }
+  .tl-dot.soft{background:var(--amber);}
+  .tl-body h3{font-size:16.5px;font-weight:600;margin-bottom:4px;}
+  .tl-body h3 span{font-size:13px;color:var(--ink-soft);font-weight:400;margin-left:8px;}
+  .tl-body p{font-size:15px;color:var(--ink-soft);}
+
+  /* ===== Course table ===== */
+  .course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;}
+  .course{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;display:flex;flex-direction:column;gap:10px;
+  }
+  .course.hot{border:2px solid var(--orange);}
+  .course .badge{
+    align-self:flex-start;font-size:12.5px;font-weight:600;border-radius:999px;
+    padding:3px 12px;background:rgba(232,98,44,.1);color:var(--orange-deep);
+    border:1px solid rgba(232,98,44,.3);
+  }
+  .course .badge.ok{background:rgba(15,110,86,.08);color:var(--teal);border-color:rgba(15,110,86,.3);}
+  .course h3{font-size:17px;font-weight:600;}
+  .course table{width:100%;font-size:14.5px;border-collapse:collapse;}
+  .course td{padding:5px 0;vertical-align:top;}
+  .course td:first-child{color:var(--ink-soft);white-space:nowrap;width:76px;}
+  .course td:last-child{color:var(--ink);}
+  .check{color:var(--teal);font-weight:600;}
+  .todo{color:var(--amber);font-weight:600;}
+
+  /* ===== Quotes / promises ===== */
+  .promise{
+    background:var(--paper-2);border-radius:var(--radius);padding:28px 30px;
+    border:1px solid var(--line);
+  }
+  .promise h3{font-size:17px;font-weight:600;margin-bottom:14px;}
+  .promise ol{list-style:none;}
+  .promise li{
+    font-size:15.5px;padding:10px 0;border-bottom:1px dashed var(--line);
+    display:flex;gap:12px;
+  }
+  .promise li:last-child{border-bottom:none;}
+  .promise li::before{
+    content:"✦";color:var(--orange);flex:0 0 auto;font-size:14px;line-height:1.9;
+  }
+
+  /* ===== Six themes ===== */
+  .themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+  .theme{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;display:flex;flex-direction:column;gap:6px;
+  }
+  .theme .t{font-size:15.5px;font-weight:600;}
+  .theme .d{font-size:13.5px;color:var(--ink-soft);line-height:1.6;}
+  .theme .dot{width:10px;height:10px;border-radius:50%;margin-bottom:4px;}
+
+  /* ===== Footer ===== */
+  footer{
+    margin-top:64px;padding-top:24px;border-top:1px solid var(--line);
+    font-size:13.5px;color:var(--ink-soft);line-height:2;
+  }
+  footer a{color:var(--orange-deep);text-decoration:none;word-break:break-all;}
+  footer a:hover{text-decoration:underline;}
+
+  .note{
+    font-size:13.5px;color:var(--ink-soft);background:rgba(232,98,44,.05);
+    border:1px dashed rgba(232,98,44,.35);border-radius:12px;padding:14px 18px;margin-top:18px;
+  }
+  .note strong{color:var(--orange-deep);}
+
+  @media (max-width:560px){
+    .hero{padding:44px 16px 36px;}
+    .card{padding:20px 18px;}
+    .promise{padding:22px 20px;}
+    .wrap{padding:0 16px 40px;}
+    section{margin-top:44px;}
+    body{font-size:15.5px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="kicker">家庭计划 · 2026 年 8 月</span>
+    <h1>把「做中学」<span class="hl">带回我们家</span></h1>
+    <p class="sub">Snow 升三年级了。教育部刚发布科学教育新政，国家把"动手做科学"从建议变成了方向。这份计划把三件事讲清楚：<strong>政策是什么 · 对我们家意味着什么 · 我们打算怎么做。</strong></p>
+    <div class="lead">
+      一句话版本：<strong>国家从今年 9 月起，要求每个孩子每学期至少完成一项科学探究任务——不考试、看过程、记档案。</strong>
+      Snow 正好三年级，不欠任务、不着急，但这正是我们从容布局的最好窗口。这份计划是我们全家共同的决定，不是谁说服谁。
+    </div>
+    <p class="meta">创作者：River · 整理于 2026 年 8 月 10 日 · 依据教育部 2026-08-04 印发文件（来源见页脚）</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ 1. 政策 ============ -->
+  <section>
+    <span class="sec-label">PART 01</span>
+    <h2><span class="n">01</span>政策来了：国家把"动手"定为任务</h2>
+    <p class="sec-desc">教育部 2026 年 8 月 4 日印发《义务教育阶段科学教育"做中学"领航行动指南》，2026 年秋季学期起在全国小学、初中全面实施。这份文件回答了一个一直没说破的问题：科学教育"加什么、怎么加"——答案是动手做，不是刷题背。</p>
+
+    <div class="grid3">
+      <div class="point">
+        <span class="tag">硬要求</span>
+        <p class="num">≥1 项<span class="num-inline">/学期</span></p>
+        <h3>4—9 年级探究任务</h3>
+        <p>每学期至少完成 1 项科学探究任务、不少于 4 课时。课时是整合进现有课程安排的，<strong>不额外加课、不加作业</strong>。</p>
+      </div>
+      <div class="point">
+        <span class="tag green">不考试</span>
+        <p class="num">0 场<span class="num-inline">新增纸笔考</span></p>
+        <h3>官方明确不另设考试</h3>
+        <p>不看分数，看过程：问题意识、探究实践、反思改进、合作交流四个维度，纪实记录进<strong>综合素质评价档案</strong>。</p>
+      </div>
+      <div class="point">
+        <span class="tag amber">看过程</span>
+        <p class="num">5 步<span class="num-inline">完整闭环</span></p>
+        <h3>像科学家一样思考</h3>
+        <p>提出问题 → 设计方案 → 动手实验 → 分析改进 → 分享反思。官方原话：<strong>"鼓励大胆尝试，包容失败"</strong>。</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>给家长的定心丸：</strong>不增课时、不另考试、不进排名。它的评价进的是"综合素质档案"，而且官方态度是"过程比结果值钱"——孩子做失败、拆坏了，是探究的一部分，不是错误。
+    </div>
+  </section>
+
+  <!-- ============ 2. 六大主题 ============ -->
+  <section>
+    <span class="sec-label">PART 02</span>
+    <h2><span class="n">02</span>国家给了六个方向，全是生活里的真问题</h2>
+    <p class="sec-desc">教育部配套给出了六大主题的探究任务示例，没有一个是"坐在教室里背"的。这就是孩子未来科学课的选题库，也是我们挑兴趣班时的参照系。</p>
+    <div class="themes">
+      <div class="theme"><span class="dot" style="background:#E8622C;"></span><span class="t">航空航天</span><span class="d">造水火箭、飞机模型、模拟"火星"种菜</span></div>
+      <div class="theme"><span class="dot" style="background:#1D9E75;"></span><span class="t">生态环境</span><span class="d">潮间带观察、变废为宝、土壤修复</span></div>
+      <div class="theme"><span class="dot" style="background:#378ADD;"></span><span class="t">人工智能</span><span class="d">认识AI、识别AI幻觉、智能工具使用</span></div>
+      <div class="theme"><span class="dot" style="background:#7F77DD;"></span><span class="t">地球奥秘</span><span class="d">矿泉水瓶潜水器、弹簧地震仪</span></div>
+      <div class="theme"><span class="dot" style="background:#D4537E;"></span><span class="t">生命健康</span><span class="d">科学护眼、健康饮食、运动防护</span></div>
+      <div class="theme"><span class="dot" style="background:#BA7517;"></span><span class="t">新兴产业</span><span class="d">太阳能发电、新材料、水利工程智慧</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. 我们家 ============ -->
+  <section>
+    <span class="sec-label">PART 03</span>
+    <h2><span class="n">03</span>咱家的位置：Snow 正好站在起跑线上</h2>
+    <p class="sec-desc">政策是给全国的，但落到咱家，有三个事实让这件事特别值得认真对待。</p>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="tl">
+        <div class="tl-item">
+          <div class="tl-dot soft"></div>
+          <div class="tl-body">
+            <h3>2026 秋 · 三年级（本学期）<span>政策红利期</span></h3>
+            <p>1—3 年级官方<strong>不做额外要求</strong>，核心任务只有一条：<strong>保护好奇心</strong>。Snow 不欠任何任务，我们从容布局。</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-body">
+            <h3>2027 秋 · 四年级<span>硬任务起点</span></h3>
+            <p>4 年级起每学期 ≥1 项探究任务正式启动。到时候她会发现——<strong>别的孩子第一次面对探究任务，她已经做过一整年。</strong></p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--orange);"></div>
+          <div class="tl-body">
+            <h3>2027 春 · 三年级下<span>这一年我们做的</span></h3>
+            <p>家里完成 1 个完整探究项目 + 少年宫动手课试水。三年级=我们的"抢跑窗口"，抢的不是任务量，是<strong>习惯和作品积累</strong>。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="point">
+        <span class="tag">她的特质</span>
+        <h3>爱动手，是天赋不是毛病</h3>
+        <p>比起坐着背课本，Snow 对动手的热情和天分明显更高。在旧评价体系里这可能是"坐不住"，在新政策里，这正是国家要培养的方向。</p>
+      </div>
+      <div class="point">
+        <span class="tag green">已有安排</span>
+        <h3>看图写话 · 周六上午上半段</h3>
+        <p>语文表达是三年级的关键，看图写话这个班报得对、报得及时——它练的是"说出来、写下来"，跟做中学不但不冲突，还是互补。</p>
+      </div>
+      <div class="point">
+        <span class="tag amber">候选课程</span>
+        <h3>模型班 · 周六上午下半段</h3>
+        <p>两个班连排，一个上午在少年宫接送搞定，通勤效率最优——这是咱家最划算的时间安排，这点我们已经达成共识。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. 家庭计划 ============ -->
+  <section>
+    <span class="sec-label">PART 04</span>
+    <h2><span class="n">04</span>我们的家庭计划：四条腿走路</h2>
+    <p class="sec-desc">不是"再报一个班"这么简单，是家里从心态到环境、到课程、到节奏的一整套安排。</p>
+
+    <div class="grid3">
+      <div class="point">
+        <span class="tag">① 心态</span>
+        <h3>保护好奇心，不焦虑不加压</h3>
+        <p>三年级没有硬任务。我们的态度：<strong>她问"为什么"，我们绝不嫌烦</strong>；她拆坏了、做失败了，第一反应是"这次发现了什么"，不是"怎么又弄坏了"。</p>
+      </div>
+      <div class="point">
+        <span class="tag green">② 环境</span>
+        <h3>家里变成"科学发生的地方"</h3>
+        <p>一个材料角（矿泉水瓶、弹簧、磁铁、电池、胶枪…）+ 一本探究档案（拍照、画图、一句话记录）。钱花在材料上，不花在焦虑上。</p>
+      </div>
+      <div class="point">
+        <span class="tag amber">③ 课程</span>
+        <h3>看图写话保留 + 模型班试一期</h3>
+        <p>语文底子不动；动手课先试一个学期（800 元，报名/退费截止 10.11，决策窗口充足）。试完看孩子的反馈再决定下学期。</p>
+      </div>
+      <div class="point" style="grid-column:1/-1;">
+        <span class="tag" style="background:var(--teal);">④ 节奏</span>
+        <h3>一年三步，走完再看</h3>
+        <p>本学期（三上）：观察学校落地 + 家里起材料角档案 + 模型班试水 → 下学期（三下）：完成 1 个完整探究项目（如水火箭）→ 四年级（四上）：带作品和习惯进硬任务期。<strong>每一步都有退路，每个决定都可以回头。</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. 课程决策 ============ -->
+  <section>
+    <span class="sec-label">PART 05</span>
+    <h2><span class="n">05</span>模型班决策卡：先看清，再报名</h2>
+    <p class="sec-desc">少年宫模型兴趣班的完整信息，报之前把两张底牌先摸清。</p>
+
+    <div class="course-grid">
+      <div class="course hot">
+        <span class="badge">候选 · 少年宫模型兴趣班</span>
+        <h3>课程信息</h3>
+        <table>
+          <tr><td>学费</td><td><span class="num" style="font-size:24px;">800 元</span> / 学期（学费 500 + 材料约 300）</td></tr>
+          <tr><td>时间</td><td>周六 10:20—11:50，每周一次 1.5 小时</td></tr>
+          <tr><td>学期</td><td>2026-09-12 至 2026-12-26</td></tr>
+          <tr><td>适龄</td><td>九月升三年级至初一，零基础可报</td></tr>
+          <tr><td>决策</td><td><span class="check">✓</span> 报名/退费截止 10.11，窗口充足</td></tr>
+          <tr><td>接驳</td><td><span class="check">✓</span> 与看图写话连排，一上午接送搞定</td></tr>
+          <tr><td>待确认</td><td><span class="todo">!</span> 上课是按图纸拼装，还是允许孩子自己设计方案</td></tr>
+        </table>
+      </div>
+      <div class="course">
+        <span class="badge ok">决策标准</span>
+        <h3>三个指标，试完就知道</h3>
+        <table>
+          <tr><td>①</td><td>孩子能不能<strong>自己提问</strong>、自己改方案</td></tr>
+          <tr><td>②</td><td>做错了能不能<strong>重新来过</strong>（不是老师代做）</td></tr>
+          <tr><td>③</td><td>作品是<strong>孩子自己的</strong>，不是老师搭好的</td></tr>
+        </table>
+        <div style="font-size:14.5px;color:var(--ink-soft);margin-top:6px;line-height:1.7;">
+          一个歪歪扭扭、飞不远的水火箭，只要 Snow 能说清哪里出了问题、下次怎么调，就比买来的成品值钱。
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>下周动作：</strong>跑一趟少年宫科技组，只问一个问题——"王老师上课是按图纸做，还是会让孩子自己设计？"答"按图纸"→ 当保手感工坊报，期望放低；答"有自由发挥"→ 果断报，这就是我们要找的课。电话 2070078，也可以现场问。
+    </div>
+  </section>
+
+  <!-- ============ 6. 共识 ============ -->
+  <section>
+    <span class="sec-label">PART 06</span>
+    <h2><span class="n">06</span>我们全家的三个约定</h2>
+    <p class="sec-desc">这份计划是给全家的，不是给 Snow 一个人的。我们的角色同样重要。</p>
+    <div class="promise">
+      <h3>我们的角色：递材料、提问、兜底安全，不代劳</h3>
+      <ol>
+        <li>爸爸搭模型、妈妈做 PPT、孩子只在封面写名字——这种事咱家不做。<strong>作品主权归 Snow</strong>，我们只提供材料和引导。</li>
+        <li>把"答案是什么"换成"你怎么想的"。她问为什么的时候，先反问回去——<strong>五句话口头禅</strong>：你想解决什么？你猜结果会怎样？怎么验证？实际和预想一样吗？再做一次改哪里？</li>
+        <li>失败是探究的一部分。<strong>她拆坏的每一个东西，都算学费</strong>——这学费花得值。</li>
+      </ol>
+    </div>
+    <div style="margin-top:28px;text-align:center;">
+      <p style="font-size:clamp(18px,3vw,22px);font-weight:600;color:var(--orange-deep);">把家变成"科学发生的地方"<br>而不是把她送去"学科学"的地方</p>
+      <p style="font-size:14.5px;color:var(--ink-soft);margin-top:10px;">—— 这份计划，是我们全家的共同决定。</p>
+    </div>
+  </section>
+
+  <!-- ============ Footer ============ -->
+  <footer>
+    <p><strong>信息来源（官方）</strong></p>
+    <p>· 教育部专家解读《义务教育阶段科学教育"做中学"领航行动指南》：<a href="https://www.moe.gov.cn/jyb_xwfb/s5147/202608/t20260805_1446141.html">moe.gov.cn/jyb_xwfb/s5147/202608/t20260805_1446141.html</a></p>
+    <p>· 人民网·科技日报《中小学生的科学课开学要变样》：<a href="https://edu.people.com.cn/n1/2026/0806/c1006-40774794.html">edu.people.com.cn/n1/2026/0806/c1006-40774794.html</a></p>
+    <p>· 央视新闻《不刷题、不考试！教育部新发布的"科学探究任务"怎么做？》：<a href="https://edu.cctv.com/2026/08/07/ARTIhvVOeB2tUsQbI6I2gqzL260807.shtml">edu.cctv.com/2026/08/07/ARTIhvVOeB2tUsQbI6I2gqzL260807.shtml</a></p>
+    <p>· 央广网《教育部开展义务教育阶段科学教育做中学领航行动》：<a href="https://www.cnr.cn/jy/list/20260807/t20260807_527751560.shtml">cnr.cn/jy/list/20260807/t20260807_527751560.shtml</a></p>
+    <p style="margin-top:10px;">少年宫课程信息以现场咨询为准 · 家庭内部材料 · 整理于 2026-08-10</p>
+  </footer>
+
+</div>
+</body>
+</html>
